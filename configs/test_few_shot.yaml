@@ -1,0 +1,8 @@
+dataset: mini-imagenet
+dataset_args: {split: test}
+
+load: ./save/mini_pretrained_dino_rem_prob/dummy.pth
+feat_dim: 768
+remove: PROB
+normalize: True
+# Replace load with load_encoder for loading the encoder only (e.g. for testing Classifier-Baseline)

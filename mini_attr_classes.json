@@ -1,0 +1,402 @@
+{
+  "0": {
+    "category": "n01532829",
+    "classname": "house finch"
+  },
+  "1": {
+    "category": "n01558993",
+    "classname": "robin"
+  },
+  "2": {
+    "category": "n01704323",
+    "classname": "triceratops"
+  },
+  "3": {
+    "category": "n01749939",
+    "classname": "green mamba"
+  },
+  "4": {
+    "category": "n01770081",
+    "classname": "harvestman"
+  },
+  "5": {
+    "category": "n01843383",
+    "classname": "toucan"
+  },
+  "6": {
+    "category": "n01910747",
+    "classname": "jellyfish"
+  },
+  "7": {
+    "category": "n02074367",
+    "classname": "dugong"
+  },
+  "8": {
+    "category": "n02089867",
+    "classname": "Walker hound"
+  },
+  "9": {
+    "category": "n02091831",
+    "classname": "Saluki"
+  },
+  "10": {
+    "category": "n02101006",
+    "classname": "Gordon setter"
+  },
+  "11": {
+    "category": "n02105505",
+    "classname": "komondor"
+  },
+  "12": {
+    "category": "n02108089",
+    "classname": "boxer"
+  },
+  "13": {
+    "category": "n02108551",
+    "classname": "Tibetan mastiff"
+  },
+  "14": {
+    "category": "n02108915",
+    "classname": "French bulldog"
+  },
+  "15": {
+    "category": "n02111277",
+    "classname": "Newfoundland"
+  },
+  "16": {
+    "category": "n02113712",
+    "classname": "miniature poodle"
+  },
+  "17": {
+    "category": "n02120079",
+    "classname": "Arctic fox"
+  },
+  "18": {
+    "category": "n02165456",
+    "classname": "ladybug"
+  },
+  "19": {
+    "category": "n02457408",
+    "classname": "three-toed sloth"
+  },
+  "20": {
+    "category": "n02606052",
+    "classname": "rock beauty"
+  },
+  "21": {
+    "category": "n02687172",
+    "classname": "aircraft carrier"
+  },
+  "22": {
+    "category": "n02747177",
+    "classname": "ashcan"
+  },
+  "23": {
+    "category": "n02795169",
+    "classname": "barrel"
+  },
+  "24": {
+    "category": "n02823428",
+    "classname": "beer bottle"
+  },
+  "25": {
+    "category": "n02966193",
+    "classname": "carousel"
+  },
+  "26": {
+    "category": "n03017168",
+    "classname": "chime"
+  },
+  "27": {
+    "category": "n03047690",
+    "classname": "clog"
+  },
+  "28": {
+    "category": "n03062245",
+    "classname": "cocktail shaker"
+  },
+  "29": {
+    "category": "n03207743",
+    "classname": "dishrag"
+  },
+  "30": {
+    "category": "n03220513",
+    "classname": "dome"
+  },
+  "31": {
+    "category": "n03337140",
+    "classname": "file"
+  },
+  "32": {
+    "category": "n03347037",
+    "classname": "fire screen"
+  },
+  "33": {
+    "category": "n03400231",
+    "classname": "frying pan"
+  },
+  "34": {
+    "category": "n03476684",
+    "classname": "hair slide"
+  },
+  "35": {
+    "category": "n03527444",
+    "classname": "holster"
+  },
+  "36": {
+    "category": "n03676483",
+    "classname": "lipstick"
+  },
+  "37": {
+    "category": "n03838899",
+    "classname": "oboe"
+  },
+  "38": {
+    "category": "n03854065",
+    "classname": "organ"
+  },
+  "39": {
+    "category": "n03888605",
+    "classname": "parallel bars"
+  },
+  "40": {
+    "category": "n03908618",
+    "classname": "pencil box"
+  },
+  "41": {
+    "category": "n03924679",
+    "classname": "photocopier"
+  },
+  "42": {
+    "category": "n03998194",
+    "classname": "prayer rug"
+  },
+  "43": {
+    "category": "n04067472",
+    "classname": "reel"
+  },
+  "44": {
+    "category": "n04243546",
+    "classname": "slot"
+  },
+  "45": {
+    "category": "n04251144",
+    "classname": "snorkel"
+  },
+  "46": {
+    "category": "n04258138",
+    "classname": "solar dish"
+  },
+  "47": {
+    "category": "n04275548",
+    "classname": "spider web"
+  },
+  "48": {
+    "category": "n04296562",
+    "classname": "stage"
+  },
+  "49": {
+    "category": "n04389033",
+    "classname": "tank"
+  },
+  "50": {
+    "category": "n04435653",
+    "classname": "tile roof"
+  },
+  "51": {
+    "category": "n04443257",
+    "classname": "tobacco shop"
+  },
+  "52": {
+    "category": "n04509417",
+    "classname": "unicycle"
+  },
+  "53": {
+    "category": "n04515003",
+    "classname": "upright"
+  },
+  "54": {
+    "category": "n04596742",
+    "classname": "wok"
+  },
+  "55": {
+    "category": "n04604644",
+    "classname": "worm fence"
+  },
+  "56": {
+    "category": "n04612504",
+    "classname": "yawl"
+  },
+  "57": {
+    "category": "n06794110",
+    "classname": "street sign"
+  },
+  "58": {
+    "category": "n07584110",
+    "classname": "consomme"
+  },
+  "59": {
+    "category": "n07697537",
+    "classname": "hotdog"
+  },
+  "60": {
+    "category": "n07747607",
+    "classname": "orange"
+  },
+  "61": {
+    "category": "n09246464",
+    "classname": "cliff"
+  },
+  "62": {
+    "category": "n13054560",
+    "classname": "bolete"
+  },
+  "63": {
+    "category": "n13133613",
+    "classname": "ear"
+  },
+  "64": {
+    "category": "n03535780",
+    "classname": "horizontal bar"
+  },
+  "65": {
+    "category": "n03075370",
+    "classname": "combination lock"
+  },
+  "66": {
+    "category": "n02981792",
+    "classname": "catamaran"
+  },
+  "67": {
+    "category": "n03980874",
+    "classname": "poncho"
+  },
+  "68": {
+    "category": "n03770439",
+    "classname": "miniskirt"
+  },
+  "69": {
+    "category": "n02091244",
+    "classname": "Ibizan hound"
+  },
+  "70": {
+    "category": "n02114548",
+    "classname": "white wolf"
+  },
+  "71": {
+    "category": "n02174001",
+    "classname": "rhinoceros beetle"
+  },
+  "72": {
+    "category": "n03417042",
+    "classname": "garbage truck"
+  },
+  "73": {
+    "category": "n02971356",
+    "classname": "carton"
+  },
+  "74": {
+    "category": "n03584254",
+    "classname": "iPod"
+  },
+  "75": {
+    "category": "n02138441",
+    "classname": "meerkat"
+  },
+  "76": {
+    "category": "n03773504",
+    "classname": "missile"
+  },
+  "77": {
+    "category": "n02950826",
+    "classname": "cannon"
+  },
+  "78": {
+    "category": "n01855672",
+    "classname": "goose"
+  },
+  "79": {
+    "category": "n09256479",
+    "classname": "coral reef"
+  },
+  "80": {
+    "category": "n02110341",
+    "classname": "dalmatian"
+  },
+  "81": {
+    "category": "n01930112",
+    "classname": "nematode"
+  },
+  "82": {
+    "category": "n02219486",
+    "classname": "ant"
+  },
+  "83": {
+    "category": "n02443484",
+    "classname": "black-footed ferret"
+  },
+  "84": {
+    "category": "n01981276",
+    "classname": "king crab"
+  },
+  "85": {
+    "category": "n02129165",
+    "classname": "lion"
+  },
+  "86": {
+    "category": "n04522168",
+    "classname": "vase"
+  },
+  "87": {
+    "category": "n02099601",
+    "classname": "golden retriever"
+  },
+  "88": {
+    "category": "n03775546",
+    "classname": "mixing bowl"
+  },
+  "89": {
+    "category": "n02110063",
+    "classname": "malamute"
+  },
+  "90": {
+    "category": "n02116738",
+    "classname": "African hunting dog"
+  },
+  "91": {
+    "category": "n03146219",
+    "classname": "cuirass"
+  },
+  "92": {
+    "category": "n02871525",
+    "classname": "bookshop"
+  },
+  "93": {
+    "category": "n03127925",
+    "classname": "crate"
+  },
+  "94": {
+    "category": "n03544143",
+    "classname": "hourglass"
+  },
+  "95": {
+    "category": "n03272010",
+    "classname": "electric guitar"
+  },
+  "96": {
+    "category": "n07613480",
+    "classname": "trifle"
+  },
+  "97": {
+    "category": "n04146614",
+    "classname": "school bus"
+  },
+  "98": {
+    "category": "n04418357",
+    "classname": "theater curtain"
+  },
+  "99": {
+    "category": "n04149813",
+    "classname": "scoreboard"
+  }
+}
