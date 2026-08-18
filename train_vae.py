@@ -108,7 +108,7 @@ def remove_feats_proto(cl_data_file, keep_ratio=0.1):
 
         indices = np.argsort(similarity)[-n_keep:]
 
-        cl_data_file[k] = feats[indices]
+        cl_data_file[k] = list(feats[indices])
 
         remove_num.append(len(feats) - n_keep)
 
@@ -120,10 +120,13 @@ def remove_feats(cl_data_file):
     cl_var_file = {}
     weight_data_file = {}
     remove_num = []
+    count=0
     for k, v in cl_data_file.items():
         mean_feats = np.mean(v, 0)
         cl_mean_file[k] = mean_feats
         cl_var_file[k] = np.cov(np.array(v).T)
+        count+=len(v)
+    print("count",count)
     for k, v in cl_data_file.items():
         v = np.array(v)
         #dist = np.sum((v - cl_mean_file[k])**2, 1)
@@ -133,7 +136,7 @@ def remove_feats(cl_data_file):
         inv_var = scipy.linalg.inv(cl_var_file[k])
         mean = cl_mean_file[k]
         prob = np.sum(np.matmul((v-mean),inv_var)*(v-mean), -1)
-        prob = 1-scipy.stats.chi2.cdf(prob, 512)
+        prob = 1-scipy.stats.chi2.cdf(prob, 768)
         #rv = multivariate_normal(mean = cl_mean_file[k], cov = cl_var_file[k])
         for idx in range(600):
           if prob[idx] > 0.9:
@@ -147,7 +150,7 @@ def remove_feats(cl_data_file):
         #for all_feat in all_feats:
         #  cl_data_file[k].append(all_feat*0.3 + cl_mean_file[k]*0.7)
     #pdb.set_trace()
-    print("Total removed:",np.sum(remove_num))
+    print("Total removed:",np.sum(remove_num),remove_num)
 
     return cl_data_file
 
@@ -207,10 +210,12 @@ class FeatsVAE(nn.Module):
             nn.LeakyReLU())
         self.linear_mu =  nn.Sequential(
             nn.Linear(4096, latent_dim),
-            nn.ReLU())
+            #nn.ReLU()
+        )
         self.linear_logvar =  nn.Sequential(
             nn.Linear(4096, latent_dim),
-            nn.ReLU())
+            #nn.ReLU()
+        )
         self.model = nn.Sequential(
             nn.Linear(2*latent_dim, 4096),
             nn.LeakyReLU(),
@@ -234,9 +239,10 @@ class FeatsVAE(nn.Module):
     def init_weights(self):
         for m in self.modules():
           if isinstance(m, nn.Linear):
-              m.weight.data.normal_(0, 0.02)
-              m.bias.data.normal_(0, 0.02)
-
+              #m.weight.data.normal_(0, 0.02)
+              #m.bias.data.normal_(0, 0.02)
+              nn.init.kaiming_normal_(m.weight, nonlinearity='leaky_relu', a=0.01)
+              nn.init.zeros_(m.bias)
     def forward(self, x, attr):
         x = torch.cat((x, attr), dim=1)
         #print(x.dtype)
@@ -247,7 +253,7 @@ class FeatsVAE(nn.Module):
         #Z = self.z_dist.sample(attr.shape).cuda() 
         concat_feats = torch.cat((latent_feats, attr), dim=1)
         recon_feats = self.model(concat_feats)
-        recon_feats = self.relu(self.bn1(recon_feats))
+        #recon_feats = self.relu(self.bn1(recon_feats))
         return mu, logvar, recon_feats
 
 
@@ -296,7 +302,7 @@ def generate_feats(feats_vae, attributes, output_file, label_list):
         Z = z_dist.sample((ind_count, 512)).cuda()
         concat_feats = torch.cat((Z, attr), dim=1)
         feats = feats_vae.model(concat_feats)
-        feats = feats_vae.relu(feats_vae.bn1(feats))
+        #feats = feats_vae.bn1(feats)
         if all_feats is None:      
           all_feats = f.create_dataset('all_feats', [max_count] + list(feats.size()[1:]) , dtype='f')
         all_feats[count:count+feats.size(0)] = feats.data.cpu().numpy()
@@ -310,11 +316,12 @@ def generate_feats(feats_vae, attributes, output_file, label_list):
        
 
 def train_vae(feature_loader, feats_vae, attributes):
-    optimizer = torch.optim.Adam(feats_vae.parameters(), lr=0.001)
+    optimizer = torch.optim.Adam(feats_vae.parameters(), lr=0.0001)
     #for ep in range(10):
     for ep in range(60):
       loss_recon_all = 0
       loss_kl_all = 0
+      recon = {}
       for idx, (data, label) in enumerate(feature_loader):
         data = data.cuda()
         #weight = weight.cuda() / torch.sum(weight)
@@ -325,17 +332,55 @@ def train_vae(feature_loader, feats_vae, attributes):
         #kl_loss = -0.5*torch.sum(1+logvar-logvar.exp()-mu.pow(2)) / data.shape[0]
         kl_loss = (1+logvar-logvar.exp()-mu.pow(2)).sum(1)
         kl_loss = -0.5*torch.mean(kl_loss)
-        L_vae = recon_loss+kl_loss*0.005
+        L_vae = recon_loss+kl_loss*0.005*2
         optimizer.zero_grad()
         L_vae.backward()   
         optimizer.step()
         loss_recon_all += recon_loss.item()
         loss_kl_all += kl_loss.item()
       print('Ep: %d   Recon Loss: %f   KL Loss: %f'%(ep, loss_recon_all/(idx+1), loss_kl_all/(idx+1)))
+      print(
+        f"recon={recon_loss.item():.4f} "
+        f"kl={kl_loss.item():.4f} "
+        f"mu_mean={mu.mean().item():.4f} "
+        f"mu_std={mu.std().item():.4f} "
+        f"logvar_mean={logvar.mean().item():.4f} "
+        f"logvar_std={logvar.std().item():.4f}"
+      )
     return feats_vae
     #torch.save({'state': feats_vae.state_dict()}, 'feats_vae_mini.pth') 
 
+@torch.no_grad()
+def get_real_recon_gen(feats_vae, feature_loader, attributes, output_file, device="cuda"):
+    """
+    feats_vae : trained FeatsVAE model, in eval() mode
+    data      : torch.Tensor [N, x_dim]  -- standardized real features (same scale used in training)
+    labels    : list/array [N]           -- class label per row, indexes into `attributes`
+    attributes: dict/array label -> np.array [attr_dim] (L2-normalized CLIP embeddings)
 
+    Returns dict of numpy arrays: real, recon, gen, labels
+    """
+    f = h5py.File(output_file, 'w')
+    max_count = 256*len(feature_loader) #ind_count * len(label_list)
+    all_labels = f.create_dataset('all_labels',(max_count,), dtype='i')
+    all_feats=None
+    count=0
+    feats_vae.eval()
+    for idx, (data, label) in enumerate(feature_loader):
+        data = data.to(device)
+        attr = torch.from_numpy(attributes[label]).float().cuda()
+        # --- Reconstruction: real x + matching attr, through full VAE (uses encoder's mu/logvar) ---
+        mu, logvar, recon_feats = feats_vae(data, attr)
+        if all_feats is None:      
+          all_feats = f.create_dataset('all_feats', [max_count] + list(recon_feats.size()[1:]) , dtype='f')
+        all_feats[count:count+recon_feats.size(0)] = recon_feats.data.cpu().numpy()
+        all_labels[count:count+recon_feats.size(0)] = np.array([label])
+        count = count + recon_feats.size(0)
+    count_var = f.create_dataset('count', (1,), dtype='i')
+    count_var[0] = count
+
+    f.close()
+    
 def visualize_feats(feats_dir):
     visual_feats = []
     attr_feats = []
@@ -388,26 +433,50 @@ def save_vae_features(out_file, attr_out_dir,normalize = False, remove = 'PROB',
     cl_data_file = feat_loader.init_loader(out_file)
     if normalize:
         print('normalize')
-        for k in cl_data_file:
-            x = np.asarray(cl_data_file[k],dtype=np.float32)
+        # for k in cl_data_file:
+        #     x = np.asarray(cl_data_file[k],dtype=np.float32)
     
-            x /= np.maximum(np.linalg.norm(x,axis=1,keepdims=True),1e-12)
-            cl_data_file[k] = list(x.astype('float32'))
+        #     x /= np.maximum(np.linalg.norm(x,axis=1,keepdims=True),1e-12)
+        #     cl_data_file[k] = list(x.astype('float32'))
+        all_feats = np.concatenate([np.asarray(v) for v in cl_data_file.values()],axis=0)
+        mean = all_feats.mean(axis=0)
+        std = all_feats.std(axis=0)
+        std = np.maximum(std, 1e-6)
+        for k in cl_data_file:   
+            x = np.asarray(cl_data_file[k],dtype=np.float32)
+            cl_data_file[k] = list(((x - mean) / std).astype(np.float32))
     if remove == 'PROB':
         print('removing using prob')
         cl_data_file = remove_feats(cl_data_file)
     elif remove == 'PROTO':
         print('removing using proto')
         cl_data_file = remove_feats_proto(cl_data_file)
+    for k, feats in cl_data_file.items():
+        #print(k,feats)
+        feats = np.asarray(feats)
+        norms = np.linalg.norm(feats, axis=1)
+        print(
+            k,
+            feats.shape,
+            "norm:",
+            norms.mean(),
+            norms.min(),
+            norms.max()
+        )
+    
+        break
     feature_dataset = FeatureDataset(cl_data_file)
     feature_loader = torch.utils.data.DataLoader(feature_dataset, shuffle=True, pin_memory=True, drop_last=False, batch_size=256) 
     attributes = np.load('./mini_attr.npy')
     feats_vae = FeatsVAE(feat_dim, 512).cuda()
     feats_vae = train_vae(feature_loader, feats_vae, attributes)
+    
     #feats_vae.load_state_dict(torch.load('feats_vae_mini.pth')['state'])
     #torch.save({'state': feats_vae.state_dict()}, 'feats_vae_mini.pth') 
     generate_feats(feats_vae, attributes, os.path.join(attr_out_dir, 'train_attr.hdf5'), np.arange(0, 64))
     generate_feats(feats_vae, attributes, os.path.join(attr_out_dir, 'test_attr.hdf5'), np.arange(80, 100))
+
+    get_real_recon_gen(feats_vae, feature_loader, attributes, os.path.join(attr_out_dir, 'train_recon.hdf5'))    
     #return feats_vae
 
 
@@ -421,6 +490,8 @@ if __name__ == '__main__':
 
     config = yaml.load(open(args.config, 'r'), Loader=yaml.FullLoader)
     out_dir = os.path.dirname(config['load'])
+    with open(out_dir+'/config.yaml', 'w') as file:
+        yaml.dump(config, file)
     out_file = os.path.join(out_dir, 'features', 'train.hdf5')
     remove = None
     if 'remove' in config:

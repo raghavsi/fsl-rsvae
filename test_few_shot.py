@@ -74,10 +74,27 @@ def main(config):
 
             with torch.no_grad():
                 if not args.sauc:
-                    x_shot, x_query, metric = model(x_shot, x_query)
+                    #x_shot, x_query, metric = model(x_shot, x_query)
+                    shot_shape = x_shot.shape[:-3]
+                    query_shape = x_query.shape[:-3]
+                    img_shape = x_shot.shape[-3:]
+
+                    x_shot = x_shot.view(-1, *img_shape)
+                    x_query = x_query.view(-1, *img_shape)
+                    #print(x_shot.shape)
+                    x_shot = model.encoder(x_shot)
+                    x_query = model.encoder(x_query)
+                    metric = 'dot'
+                    x_shot = x_shot.view(*shot_shape, -1)
+                    x_query = x_query.view(*query_shape, -1)
+                    #print('d',x_shot.shape)
+                
+                    x_shot = x_shot.detach()
+                    x_query = x_query.detach()
+                    #label_real = label.view(ep_per_batch, n_way, -1)[:,:,0]
                     x_shot = torch.mean(x_shot, -2)
                     logits = utils.compute_logits(
-                       x_query, x_shot, metric=metric, temp=model.temp).view(-1, n_way)
+                       x_query, x_shot, metric=metric, ).view(-1, n_way)
                     label = fs.make_nk_label(n_way, n_query,
                             ep_per_batch=ep_per_batch).cuda()
                     loss = F.cross_entropy(logits, label)

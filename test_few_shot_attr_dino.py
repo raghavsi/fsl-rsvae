@@ -155,7 +155,7 @@ def main(config):
     # using exactly the same DINO model.
     # ========================================================
 
-    feats_dir = args.feats_dir
+    feats_dir  = os.path.dirname(config['load'])+'/features/'#args.feats_dir
 
     print("Loading VAE centers from:", feats_dir)
 
@@ -376,10 +376,10 @@ if __name__ == "__main__":
 
     parser.add_argument("--dino-model", default="facebook/dinov2-base")
 
-    parser.add_argument("--feats-dir",
-                        required=True,
-                        help=("Directory containing the VAE outputs/centers "
-                              "trained on DINO features"))
+    # parser.add_argument("--feats-dir",
+    #                     required=True,
+    #                     help=("Directory containing the VAE outputs/centers "
+    #                           "trained on DINO features"))
 
     args = parser.parse_args()
 
